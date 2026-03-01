@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devrix</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== GLOBAL ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:linear-gradient(135deg,#0f0f0f,#14001a,#001f2e);color:white;overflow-x:hidden;}
+
+/* ===== TOP HEADER ===== */
+.top-header{
+  text-align:center;
+  padding:20px 15px;
+  font-size:32px;
+  font-weight:800;
+  background: linear-gradient(45deg,#ff004c,#00f7ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;width:100%;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  display:flex;justify-content:space-between;align-items:center;padding:12px 20px;z-index:1000;
+}
+.logo{font-weight:800;font-size:22px;background:linear-gradient(45deg,#ff004c,#00f7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.logo span{margin-right:6px;}
+nav ul{list-style:none;display:flex;gap:18px;}
+nav ul li a{text-decoration:none;color:white;font-size:14px;transition:0.3s;}
+nav ul li a:hover{color:#00f7ff;}
+.menu{display:none;font-size:24px;cursor:pointer;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:140px 15px 60px;
+}
+.hero .laptop-wrapper{
+  width:280px;height:200px;perspective:1200px;margin-bottom:30px;cursor:pointer;transition:transform 0.3s ease;
+}
+.hero .laptop-wrapper:hover{transform:scale(1.05);}
+.laptop{width:100%;height:100%;position:relative;}
+.screen{
+  width:100%;height:75%;background:black;border-radius:12px 12px 0 0;border:3px solid #333;
+  position:absolute;top:0;left:0;transform-origin:bottom;transform:rotateX(-110deg);transition:transform 1s ease;overflow:hidden;
+}
+.screen.open{transform:rotateX(0deg);}
+.screen img{width:100%;height:100%;object-fit:contain;background:black;}
+.base{width:110%;height:30px;background:#111;border-radius:0 0 15px 15px;position:absolute;bottom:0;left:-5%;}
+
+.info h1{font-size:28px;background:linear-gradient(45deg,#ff004c,#00f7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;}
+.info h2{font-size:16px;font-weight:300;color:#ccc;margin-bottom:20px;}
+.info h2 span{color:#00f7ff;font-weight:600;}
+.btn{padding:10px 20px;border:none;background:linear-gradient(45deg,#ff004c,#00f7ff);border-radius:25px;color:white;font-weight:600;cursor:pointer;transition:0.3s;}
+.btn:hover{transform:scale(1.05);}
+
+/* ===== SECTIONS ===== */
+section{padding:60px 15px;display:flex;flex-direction:column;align-items:center;}
+section h2{text-align:center;margin-bottom:25px;font-size:28px;background:linear-gradient(45deg,#ff004c,#00f7ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.card-container{display:grid;gap:15px;width:100%;max-width:1000px;}
+.card{
+  background:rgba(255,255,255,0.05);padding:15px;border-radius:12px;text-align:left;line-height:1.5;
+  display:flex;align-items:flex-start;gap:12px;transition: transform 0.3s, background 0.3s;
+}
+.card:hover{transform:translateY(-3px);background:rgba(255,255,255,0.1);}
+.card-icon{font-size:28px;color:#00f7ff;flex-shrink:0;text-align:center;}
+
+/* ===== SERVICES ===== */
+.service-icon{font-size:36px;color:#ff004c;margin-bottom:12px;}
+
+/* ===== CLIENT TESTIMONIALS AS GRID ===== */
+.testimonial-container{
+  display:grid;
+  grid-template-columns: 1fr; /* mobile default */
+  gap: 15px;
+  width:100%;
+  max-width:1000px;
+}
+.testimonial{
+  background:rgba(255,255,255,0.05);
+  padding:18px;
+  border-radius:12px;
+  text-align:left;
+  transition:0.3s;
+}
+.testimonial:hover{background:rgba(255,255,255,0.1);}
+.testimonial strong{display:block;margin-bottom:6px;}
+
+/* ===== CONTACT ===== */
+.contact-card{
+  background:rgba(255,255,255,0.05);
+  padding:20px 15px;
+  border-radius:12px;
+  text-align:center;
+  max-width:350px;
+  width:90%;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin:0 auto;
+}
+.contact-card a{color:#00f7ff;word-break:break-word;}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:20px;background:black;color:#777;}
+a{text-decoration:none;color:#00f7ff;}
+a:hover{text-decoration:underline;}
+
+/* ===== DESKTOP ===== */
+@media(min-width:768px){
+  .hero{flex-direction:row;justify-content:space-around;text-align:left;padding:160px 8%;}
+  .hero .laptop-wrapper{width:400px;height:240px;margin-bottom:0;}
+  .info{max-width:500px;display:flex;flex-direction:column;justify-content:center;}
+  .info h1{font-size:44px;}
+  .info h2{font-size:18px;}
+  .card-container{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .testimonial-container{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+}
+
+/* ===== MOBILE NAV ===== */
+@media(max-width:768px){
+  nav ul{position:absolute;right:0;top:50px;background:black;width:200px;flex-direction:column;display:none;padding:15px;}
+  nav ul.show{display:flex;}
+  .menu{display:block;}
+  .card{flex-direction:column;align-items:center;text-align:center;}
+  .info{text-align:center;}
+  .info h1{font-size:32px;}
+  .info h2{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo"><span></span>Devrix</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <ul id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects Delivered</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="laptop-wrapper" onclick="openLaptop()">
+    <div class="laptop">
+      <div class="screen" id="screen">
+        <img src="logo.png" alt="MyCompany Logo">
+      </div>
+      <div class="base"></div>
+    </div>
+  </div>
+  <div class="info">
+    <h1>Devrix</h1>
+    <h2><span>Founder: Mohd Ammar Ahmad</span></h2>
+    <button class="btn" onclick="goToProjects()">Explore Projects Delivered</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Us</h2>
+  <p style="max-width:700px;text-align:center;">We are a leading AI & IoT company building intelligent finance and automation solutions for enterprises. Our mission is to deliver innovative, scalable, and actionable solutions leveraging AI, IoT, and cloud technologies.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="card-container">
+    <div class="card" style="flex-direction:column;align-items:center;">
+      <div class="service-icon">💻</div>
+      <strong>Application Development</strong>
+      <p>Custom software solutions, web and mobile applications tailored for your business needs.</p>
+    </div>
+    <div class="card" style="flex-direction:column;align-items:center;">
+      <div class="service-icon">📡</div>
+      <strong>IoT & Automation Solutions</strong>
+      <p>Real-time IoT integrations, smart automation systems, and connected enterprise solutions.</p>
+    </div>
+    <div class="card" style="flex-direction:column;align-items:center;">
+      <div class="service-icon">🤖</div>
+      <strong>AI Solutions</strong>
+      <p>AI-driven analytics, predictive models, and machine learning applications for smarter business decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS DELIVERED -->
+<section id="projects">
+  <h2>Projects Delivered</h2>
+  <div class="card-container">
+    <div class="card"><div class="card-icon">💰</div><div><strong>AI-Powered Expense Categorization:</strong> Automatically categorizes transactions with OCR & ML.<br><em>Python, Pandas, SpaCy, Tesseract, FastAPI</em></div></div>
+    <div class="card"><div class="card-icon">📊</div><div><strong>Intelligent Budgeting:</strong> Predictive monthly spending forecasts & alerts.<br><em>Prophet, LSTM, Dash, AWS Lambda</em></div></div>
+    <div class="card"><div class="card-icon">🔍</div><div><strong>Subscription Leak Detector:</strong> Detects unused subscriptions & sends notifications.<br><em>Python, Plaid API, Twilio</em></div></div>
+    <div class="card"><div class="card-icon">💻</div><div><strong>Enterprise Banking Portal:</strong> Secure .NET Core portal with dashboards.<br><em>C#, .NET Core, SQL Server, Azure</em></div></div>
+    <div class="card"><div class="card-icon">💳</div><div><strong>Automated Loan System:</strong> Loan automation, credit scoring & approvals.<br><em>C#, ASP.NET MVC, Azure Functions</em></div></div>
+    <div class="card"><div class="card-icon">📂</div><div><strong>Corporate Expense Software:</strong> Track & analyze expenses with .NET solution.<br><em>C#, WPF, .NET Core, Power BI</em></div></div>
+  </div>
+</section>
+
+<!-- CLIENT TESTIMONIALS -->
+<section id="testimonials">
+  <h2>Client Reviews</h2>
+  <div class="testimonial-container">
+    <div class="testimonial"><strong>Client A:</strong> Excellent AI solutions, transformed our finance operations.</div>
+    <div class="testimonial"><strong>Client B:</strong> Highly professional team delivering scalable IoT & analytics.</div>
+    <div class="testimonial"><strong>Client C:</strong> Timely deployment and exceptional support.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-card">
+    Email: <a href="mailto:devrix.co@gmail.com">devrix.co@gmail.com</a><br>
+    YouTube: <a href="https://www.youtube.com/@Devrix001" target="_blank">Devrix001</a>
+  </div>
+</section>
+
+<footer>© 2026 MyCompany</footer>
+
+<script>
+// Scroll to top & open laptop
+window.onload = function(){
+  window.scrollTo(0,0);
+  setTimeout(openLaptop,500);
+};
+function openLaptop(){document.getElementById("screen").classList.add("open");}
+function goToProjects(){document.getElementById("projects").scrollIntoView({behavior:"smooth"});}
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("show");}
+</script>
+
+</body>
+</html>
